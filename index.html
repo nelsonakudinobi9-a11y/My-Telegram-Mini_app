@@ -1,20 +1,331 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EarnWell</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #080D0B;
+  color: #F4F7F5;
+  font-family: Arial, sans-serif;
+  padding: 22px 17px 100px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.logo {
+  color: #36D68A;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.small {
+  color: #89968F;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.avatar {
+  background: #193B2B;
+  color: #43DB91;
+  padding: 12px;
+  border-radius: 50%;
+}
+
+h2 {
+  font-size: 19px;
+  margin-bottom: 16px;
+}
+
+.balance {
+  background: linear-gradient(135deg,#153C2B,#10251C);
+  border: 1px solid #28563D;
+  border-radius: 17px;
+  padding: 23px;
+  margin-bottom: 22px;
+}
+
+.balance p {
+  color: #A6B9AD;
+  font-size: 13px;
+}
+
+.amount {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 13px 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.stat {
+  background: #131C17;
+  border: 1px solid #25332A;
+  border-radius: 13px;
+  padding: 17px;
+}
+
+.stat p {
+  color: #9BA89F;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.stat strong {
+  font-size: 19px;
+}
+
+.section {
+  margin-bottom: 26px;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+}
+
+.menu button, .task, .refbox {
+  background: #131C17;
+  border: 1px solid #26372D;
+  color: white;
+  border-radius: 13px;
+  padding: 17px;
+  text-align: left;
+}
+
+.menu button {
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.menu span {
+  display: block;
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.task {
+  margin-bottom: 11px;
+  width: 100%;
+  font-size: 14px;
+}
+
+.task small {
+  display: block;
+  color: #45D68C;
+  margin-top: 8px;
+}
+
+.refbox {
+  margin-top: 14px;
+  line-height: 1.7;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #111914;
+  border-top: 1px solid #29382E;
+  display: flex;
+  justify-content: space-around;
+  padding: 13px 5px 19px;
+}
+
+nav button {
+  background: none;
+  border: none;
+  color: #89978E;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+nav button.active {
+  color: #42DA8D;
+}
+
+nav span {
+  display: block;
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+</style>
 </head>
+
 <body>
-  <h3>My Mini App</h3>
-  <button onclick="sendOrder()">Send to Bot</button>
 
-  <script>
-    const tg = window.Telegram.WebApp;
-    tg.ready();
+<header>
+  <div>
+    <div class="logo">EarnWell.</div>
+    <div class="small">EARN • COMPLETE • GET REWARDED</div>
+  </div>
+  <div class="avatar">EW</div>
+</header>
 
-    function sendOrder() {
-      tg.sendData(JSON.stringify({ item: "starter", qty: 1 }));
-    }
-  </script>
+<main>
+
+<section id="home" class="page active">
+  <h2>Welcome to EarnWell 👋</h2>
+
+  <div class="balance">
+    <p>AVAILABLE BALANCE</p>
+    <div class="amount">₦0.00</div>
+    <p>Your rewards wallet</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <p>Total Earnings</p>
+      <strong>₦0.00</strong>
+    </div>
+    <div class="stat">
+      <p>Completed Tasks</p>
+      <strong>0</strong>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Explore EarnWell</h2>
+    <div class="menu">
+      <button onclick="showPage('tasks')">
+        <span>📋</span>Available Tasks
+      </button>
+      <button onclick="showPage('wallet')">
+        <span>💰</span>My Wallet
+      </button>
+      <button onclick="showPage('invite')">
+        <span>👥</span>Invite Friends
+      </button>
+      <button onclick="showPage('tasks')">
+        <span>🎁</span>Daily Bonus
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="tasks" class="page">
+  <h2>Available Tasks</h2>
+  <p class="small">Complete tasks to earn rewards.</p>
+
+  <div class="task">
+    <strong>📱 Explore new opportunities</strong>
+    <small>Tasks will appear here when available.</small>
+  </div>
+
+  <div class="task">
+    <strong>🎁 Daily Bonus</strong>
+    <small>Daily rewards coming soon.</small>
+  </div>
+</section>
+
+<section id="invite" class="page">
+  <h2>Invite Friends 👥</h2>
+  <p class="small">Share EarnWell with your friends.</p>
+
+  <div class="refbox">
+    <strong>Your Referral Link</strong>
+    <p>Referral links will be generated for registered users.</p>
+  </div>
+</section>
+
+<section id="wallet" class="page">
+  <h2>My Wallet 💰</h2>
+
+  <div class="balance">
+    <p>AVAILABLE BALANCE</p>
+    <div class="amount">₦0.00</div>
+  </div>
+
+  <div class="task">
+    <strong>Withdrawal</strong>
+    <small>Withdrawal functionality coming soon.</small>
+  </div>
+
+  <div class="task">
+    <strong>Transaction History</strong>
+    <small>Your transactions will appear here.</small>
+  </div>
+</section>
+
+</main>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)">
+    <span>⌂</span>Home
+  </button>
+  <button onclick="showPage('tasks',this)">
+    <span>▤</span>Tasks
+  </button>
+  <button onclick="showPage('invite',this)">
+    <span>♧</span>Invite
+  </button>
+  <button onclick="showPage('wallet',this)">
+    <span>◉</span>Wallet
+  </button>
+</nav>
+
+<script>
+const tg = window.Telegram.WebApp;
+
+tg.ready();
+tg.expand();
+
+function showPage(page, button) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+
+  document.getElementById(page).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(b => {
+    b.classList.remove('active');
+  });
+
+  if (button) {
+    button.classList.add('active');
+  } else {
+    document.querySelectorAll('nav button').forEach(b => {
+      if (b.getAttribute('onclick').includes(page)) {
+        b.classList.add('active');
+      }
+    });
+  }
+
+  window.scrollTo(0,0);
+}
+</script>
+
 </body>
 </html>
