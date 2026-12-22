@@ -703,6 +703,24 @@ if(window.Telegram && window.Telegram.WebApp){
     tg.setBackgroundColor('#020906');
   }catch(e){}
 }
+  // EARNWELL BACKEND CONNECTION
+const EARNWELL_API = "https://earn-well.onrender.com";
+
+async function checkEarnWellBackend() {
+    try {
+        const response = await fetch(`${EARNWELL_API}/health`);
+        const data = await response.json();
+
+        console.log("EarnWell Backend:", data);
+        return data.status === "healthy";
+
+    } catch (error) {
+        console.error("Backend connection failed:", error);
+        return false;
+    }
+}
+
+checkEarnWellBackend();
 </script>
 
 </body>
