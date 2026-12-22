@@ -691,34 +691,43 @@ document.getElementById('closeTransactions').addEventListener('click',()=>{
   dashboard.style.display='block';
   window.scrollTo({top:0,behavior:'smooth'});
 });
-
 /* Telegram Mini App integration */
 if(window.Telegram && window.Telegram.WebApp){
-  const tg=window.Telegram.WebApp;
+  const tg = window.Telegram.WebApp;
+
   tg.ready();
   tg.expand();
 
-  try{
+  try {
     tg.setHeaderColor('#020b08');
     tg.setBackgroundColor('#020906');
-  }catch(e){}
-}
-  // EARNWELL BACKEND CONNECTION
-const EARNWELL_API = "https://earn-well.onrender.com";
+  } catch(e) {}
 
-async function checkEarnWellBackend() {
-    try {
-        const response = await fetch(`${EARNWELL_API}/health`);
-        const data = await response.json();
+  // EARNWELL BACKEND
+  const EARNWELL_API = "https://earn-well.onrender.com";
 
-        console.log("EarnWell Backend:", data);
-        return data.status === "healthy";
+  // Telegram launch information
+  const initData = tg.initData;
 
-    } catch (error) {
-        console.error("Backend connection failed:", error);
-        return false;
-    }
-}
+  if (initData) {
+    fetch(`${EARNWELL_API}/register`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        init_data: initData
+      })
+    })
+    .then(response => response.json())
+    .then(data => {
+      console.log("EarnWell registration:", data);
+    })
+    .catch(error => {
+      console.error("EarnWell connection error:", error);
+    });
+  }
+  }
 
 checkEarnWellBackend();
 </script>
